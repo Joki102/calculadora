@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Calculadora Operativa
+    </title>
+
+    <!-- FUENTE -->
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="style.css">
+
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <div class="logo-area">
+
+                <!-- CAMBIA logo.png POR TU LOGO -->
+                <img src="logo.png"
+                    class="logo">
+
+            </div>
+
+            <div class="acciones-header">
+
+                <button
+                    class="btn-reporte"
+                    onclick="reiniciarSistema()">
+
+                    Reiniciar Cajilla
+
+                </button>
+
+                <button
+                    class="btn-reporte"
+                    onclick="descargarReporte()">
+
+                    Descargar Reporte
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- CONTENIDO -->
+
+        <main class="contenido">
+
+            <!-- PANEL IZQUIERDO -->
+
+            <section class="panel-calculadora">
+
+                <!-- SALDO -->
+
+                <div class="card saldo-card">
+
+                    <span class="titulo-card">
+                        SALDO ACTUAL
+                    </span>
+
+                    <h1 id="saldo">
+                        Q 0.00
+                    </h1>
+
+                </div>
+
+                <!-- OPERACION -->
+
+                <div
+                    class="card operacion-card">
+
+                    <span class="titulo-card">
+                        OPERACIÓN
+                    </span>
+
+                    <h2 id="operacionTexto">
+                        NINGUNA
+                    </h2>
+
+                </div>
+
+                <!-- PANTALLA -->
+
+                <input
+                    type="text"
+                    id="pantalla"
+                    readonly
+                    value="0">
+
+                <!-- COMENTARIO -->
+
+                <textarea
+                    id="comentario"
+                    placeholder="Comentario opcional"></textarea>
+
+                <!-- TECLADO -->
+
+                <div class="teclado">
+
+                    <button onclick="agregarNumero('7')">7</button>
+                    <button onclick="agregarNumero('8')">8</button>
+                    <button onclick="agregarNumero('9')">9</button>
+
+                    <button
+                        class="btn-verde"
+                        onclick="seleccionarOperacion('+')">
+
+                        +
+
+                    </button>
+
+                    <button onclick="agregarNumero('4')">4</button>
+                    <button onclick="agregarNumero('5')">5</button>
+                    <button onclick="agregarNumero('6')">6</button>
+
+                    <button
+                        class="btn-azul"
+                        onclick="seleccionarOperacion('-')">
+
+                        -
+
+                    </button>
+
+                    <button onclick="agregarNumero('1')">1</button>
+                    <button onclick="agregarNumero('2')">2</button>
+                    <button onclick="agregarNumero('3')">3</button>
+
+                    <button onclick="borrarUltimo()">
+                        ←
+                    </button>
+
+                    <button onclick="agregarNumero('0')">0</button>
+
+                    <button onclick="agregarNumero('.')">.</button>
+
+                    <button onclick="limpiarTodo()">
+                        C
+                    </button>
+
+                    <button
+                        class="btn-enter"
+                        onclick="confirmarOperacion()">
+
+                        ENTER
+
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- PANEL DERECHO -->
+
+            <section class="panel-historial">
+
+                <div class="historial-header">
+
+                    <h2>
+                        Historial Operativo
+                    </h2>
+
+                </div>
+
+                <div id="historial"></div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
